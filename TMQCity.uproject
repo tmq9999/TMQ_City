@@ -1,0 +1,13 @@
+{
+    "FileVersion": 3,
+    "EngineAssociation": "5.9",
+    "Category": "Games",
+    "Description": "TMQ City | Vĩnh An - Thành phố tự do",
+    "Modules": [
+        { "Name": "TMQCity", "Type": "Runtime", "LoadingPhase": "Default" }
+    ],
+    "Plugins": [
+        { "Name": "ProceduralMeshComponent", "Enabled": true }
+    ]
+}
+

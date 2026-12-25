@@ -1,0 +1,34 @@
+// Shared by the actual LED extrusions and the light they cast on each pane.
+// XY is the world position in units of city blocks, h is elevation in metres.
+// Two rising waves over a twelve-second score, travelling across the district.
+float2 block = floor(XY + .5);
+float2 local = (XY-block)*10.;
+float lane = dot(block,float2(.118,-.079));
+float azimuth = dot(local,float2(.023,.019))+.043*sin(1.14*local.x+local.y+Seconds*1.047198);
+float clockPhase = Seconds/12.;
+float sweep = 2.*clockPhase - h*.053 - lane - azimuth;
+float satellite = abs(frac(3.*clockPhase+h*.073+azimuth*.46-lane+.5)-.5);
+float echoWave = exp(-satellite*satellite*218.);
+float crest = abs(frac(sweep+.5)-.5);
+float ribbon = exp(-crest*crest*170.);
+float tail = exp(-crest*crest*22.);
+float swing = 6.2831853*(clockPhase-lane*.64-h*.014+azimuth*.31);
+float violet = smoothstep(-.43,.84,sin(swing));
+float gold = smoothstep(.35,.95,cos(swing+.56));
+float3 azure = float3(.002,.257,1.);
+float3 orchid = float3(.695,.004,.81);
+float3 honey = float3(1.,.289,.013);
+float3 programme = lerp(lerp(azure,orchid,violet),honey,gold);
+float3 chase = lerp(programme,float3(.018,.846,1.),.19*ribbon);
+float twilightGate = smoothstep(.22,.64,saturate(Night));
+// A single travelling reveal, then a calm hold without flicker.
+float reveal = frac(clockPhase)*12.;
+float flagMix = smoothstep(3.6,4.85,reveal)*(1.-smoothstep(7.74,8.94,reveal));
+struct StarDisplay {
+    float goldStar(float2 p) {
+        float theta=abs(frac(atan2(p.x,p.y+.000001)/1.25663706+.5)-.5)*1.25663706;
+        float d=length(p)*(cos(theta)+3.07768354*sin(theta));
+        return 1.-smoothstep(.956,1.044,d);
+    }
+};
+StarDisplay insignia;
